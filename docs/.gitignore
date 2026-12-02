@@ -1,0 +1,17 @@
+# Virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Local runtime DB & environment secrets
+data/*.db
+.env
+
+# Large raw/interim data files (reproducible via python -m src.data.download)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep

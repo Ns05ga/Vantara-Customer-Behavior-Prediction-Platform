@@ -1,0 +1,20 @@
+"""Download Online Retail II from UCI and save it as parquet."""
+from pathlib import Path
+
+from ucimlrepo import fetch_ucirepo
+
+OUT = Path("data/raw/online_retail_ii.parquet")
+
+
+def main() -> None:
+    ds = fetch_ucirepo(id=502)
+    df = ds.data.original  # includes ID columns like Customer ID
+    print(df.shape)
+    print(df.columns.tolist())
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(OUT, index=False)
+    print(f"Saved to {OUT}")
+
+
+if __name__ == "__main__":
+    main()

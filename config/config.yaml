@@ -1,0 +1,49 @@
+paths:
+  raw_zip: "~/Downloads/online+retail+ii.zip"
+  raw_parquet: "data/raw/online_retail_ii.parquet"
+  interim_parquet: "data/interim/cleaned_transactions.parquet"
+  processed_features: "data/processed/customer_features.parquet"
+  artifacts_dir: "models_artifacts"
+
+data_validation:
+  expected_columns:
+    - "Invoice"
+    - "StockCode"
+    - "Description"
+    - "Quantity"
+    - "InvoiceDate"
+    - "Price"
+    - "Customer ID"
+    - "Country"
+  min_rows: 1000000
+  max_customer_id_null_rate: 0.30
+  date_min: "2009-12-01"
+  date_max: "2011-12-10"
+
+modeling:
+  random_seed: 42
+  churn_window_days: 90
+  splits:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+cleaning:
+  non_product_stock_codes:
+    - "POST"
+    - "D"
+    - "M"
+    - "BANK CHARGES"
+    - "AMAZONFEE"
+    - "CRUK"
+    - "DOT"
+    - "ADJUST"
+    - "ADJUST2"
+    - "S"
+    - "B"
+    - "TEST001"
+    - "TEST002"
+  iqr_multiplier: 3.0
+features:
+  cutoff_date: "2011-09-09"
+  prediction_horizon_days: 90
+  top_n_categories: 10
